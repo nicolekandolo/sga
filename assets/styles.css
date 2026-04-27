@@ -1,0 +1,21 @@
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.slot-card {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+}
+
+.planning-table td {
+    min-width: 210px;
+    vertical-align: top;
+}
+
+.card-soft {
+    border: none;
+    border-radius: 0.8rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}

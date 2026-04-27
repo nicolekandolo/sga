@@ -1,0 +1,38 @@
+[
+  {
+    "id": "OPT-L3-SEC",
+    "libelle": "Securite informatique",
+    "promotion": "L3",
+    "effectif": 40
+  },
+  {
+    "id": "OPT-L3-GL",
+    "libelle": "Genie logiciel",
+    "promotion": "L3",
+    "effectif": 45
+  },
+  {
+    "id": "OPT-L3-DATA",
+    "libelle": "Data science",
+    "promotion": "L3",
+    "effectif": 35
+  },
+  {
+    "id": "OPT-L4-EMB",
+    "libelle": "Systemes embarques",
+    "promotion": "L4",
+    "effectif": 30
+  },
+  {
+    "id": "OPT-L4-ROBO",
+    "libelle": "Robotique",
+    "promotion": "L4",
+    "effectif": 28
+  },
+  {
+    "id": "OPT-L4-IA",
+    "libelle": "Intelligence artificielle",
+    "promotion": "L4",
+    "effectif": 32
+  }
+]

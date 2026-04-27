@@ -1,0 +1,162 @@
+# Guide explicatif - SGA (Systeme de Gestion des Auditoires)
+
+Ce document explique simplement le fonctionnement des fonctionnalites de l'application `SGA`.
+
+## 1) Objectif de l'application
+
+L'application permet a l'apparitorat de :
+
+- gerer les donnees de base (salles, promotions, cours, options),
+- generer automatiquement un planning hebdomadaire,
+- verifier les contraintes (capacite, collisions),
+- modifier manuellement une affectation,
+- produire un rapport d'occupation des salles.
+
+Le projet est en **PHP procedural**, sans base de donnees.
+Les donnees sont enregistrees dans des fichiers JSON/TXT.
+
+---
+
+## 2) Structure des pages principales
+
+- `index2.php` : page principale du planning.
+- `admin/config.php` : administration des fichiers de configuration.
+- `admin/edit_planning.php` : edition manuelle des affectations.
+- `includes/functions.php` : logique metier (fonctions de lecture, verification, generation, etc.).
+- `includes/layout.php` : entete/pied de page communs.
+- `assets/styles.css` : design de l'interface.
+
+---
+
+## 3) Fichiers de donnees
+
+Les fichiers sont dans `data/` :
+
+- `salles.json` : liste des salles et capacites.
+- `promotions.json` : promotions L1 a L4 + effectifs.
+- `cours.json` : cours, volume horaire, type et cible.
+- `options.json` : options de L3/L4 + effectifs.
+- `planning.json` : planning genere/enregistre.
+- `rapport_occupation.txt` : rapport d'occupation (genere).
+
+---
+
+## 4) Fonctionnalites detaillees
+
+## 4.1 Chargement et sauvegarde des donnees
+
+Les fonctions lisent les JSON, verifient les erreurs et retournent un tableau propre :
+
+- `charger_salles()`
+- `charger_promotions()`
+- `charger_cours()`
+- `charger_options()`
+- `charger_planning()`
+
+La sauvegarde utilise :
+
+- `sga_save_json_file()`
+- `sauvegarder_planning()`
+
+Si un fichier est absent ou invalide, un message explicite est renvoye.
+
+## 4.2 Validation et securite des saisies
+
+Les champs utilisateur sont filtres avant traitement :
+
+- `sga_safe_string()` : nettoie les chaines (espaces, tags HTML).
+- `sga_safe_int()` : valide et convertit un entier.
+
+Cela evite les valeurs malformees et limite les erreurs d'enregistrement.
+
+## 4.3 Verification des contraintes metier
+
+Avant toute affectation, le systeme verifie :
+
+- `capacite_suffisante()` : effectif du groupe <= capacite salle.
+- `salle_disponible()` : pas de double reservation d'une salle au meme creneau.
+- `creneau_libre_groupe()` : un groupe ne peut pas avoir 2 cours au meme creneau.
+
+## 4.4 Generation automatique du planning
+
+La fonction `generer_planning()` :
+
+1. parcourt les cours un a un,
+2. cherche un creneau libre pour le groupe,
+3. cherche une salle compatible en capacite,
+4. verifie les collisions,
+5. ajoute l'affectation au planning.
+
+Si un cours ne peut pas etre place, il est ajoute a la liste des rejets.
+
+## 4.5 Affichage du planning
+
+La fonction `afficher_planning_html()` construit un tableau hebdomadaire :
+
+- colonnes = jours (Lundi a Vendredi),
+- lignes = creneaux (`08:00-12:00` et `13:00-17:00`),
+- chaque case affiche cours, salle et groupe.
+
+Les cases sans affectation affichent `Libre`.
+
+## 4.6 Detection de conflits
+
+La fonction `detecter_conflits()` analyse le planning courant et detecte :
+
+- collision salle sur un meme creneau,
+- collision groupe sur un meme creneau.
+
+Les conflits sont affiches en alerte rouge sur la page principale.
+
+## 4.7 Rapport d'occupation
+
+La fonction `generer_rapport_occupation()` calcule pour chaque salle :
+
+- nombre de creneaux occupes,
+- nombre de creneaux libres,
+- taux d'occupation en pourcentage.
+
+Le rapport est ecrit dans `data/rapport_occupation.txt`.
+
+## 4.8 Edition manuelle du planning
+
+Sur `admin/edit_planning.php`, l'utilisateur choisit :
+
+- l'index de l'affectation,
+- le nouveau creneau,
+- la nouvelle salle.
+
+La fonction `modifier_affectation()` applique les memes contraintes avant sauvegarde.
+Si une regle est violee, la modification est refusee avec un message clair.
+
+## 4.9 Administration des configurations
+
+Sur `admin/config.php`, l'utilisateur peut coller un JSON et l'enregistrer dans :
+
+- `salles.json`,
+- `promotions.json`,
+- `cours.json`,
+- `options.json`.
+
+Le systeme valide d'abord le JSON, puis sauvegarde.
+
+---
+
+## 5) Comment utiliser l'application (ordre conseille)
+
+1. Ouvrir `index2.php`.
+2. Aller dans `Configuration` et verifier/adapter les donnees.
+3. Revenir sur `Planning` et cliquer sur `Generer automatiquement`.
+4. Consulter les conflits s'il y en a.
+5. Corriger via `Edition manuelle` si necessaire.
+6. Cliquer sur `Generer rapport` pour produire `rapport_occupation.txt`.
+
+---
+
+## 6) Notes importantes
+
+- Le projet n'utilise pas de base de donnees.
+- Toute la persistance se fait en fichiers.
+- Les chemins de navigation sont deja configures pour `index2.php`.
+- Pour eviter les erreurs JSON, toujours verifier la syntaxe avant sauvegarde.
+

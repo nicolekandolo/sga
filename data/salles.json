@@ -1,0 +1,7 @@
+[
+  { "id": "AUD-L1", "designation": "Auditoire principal L1", "capacite": 220 },
+  { "id": "AUD-L2", "designation": "Auditoire principal L2", "capacite": 180 },
+  { "id": "AUD-L3", "designation": "Auditoire principal L3", "capacite": 150 },
+  { "id": "AUD-L4", "designation": "Auditoire principal L4", "capacite": 120 },
+  { "id": "SALLE-MACH", "designation": "Salle de machines", "capacite": 60 }
+]

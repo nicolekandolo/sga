@@ -1,0 +1,16 @@
+[
+    {
+        "id": "C-L1-ALGO",
+        "intitule": "language c",
+        "volume_horaire": 6,
+        "type": "tronc_commun",
+        "cible_id": "L1"
+    },
+    {
+        "id": "py1-l1",
+        "intitule": "langage python",
+        "volume_horaire": 4,
+        "type": "tronc_commun",
+        "cible_id": "l1"
+    }
+]
