@@ -24,7 +24,19 @@ function sga_render_header(string $title, string $baseUrl = ''): void
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'index.php', ENT_QUOTES, 'UTF-8'); ?>">Planning</a>
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/config.php', ENT_QUOTES, 'UTF-8'); ?>">Configuration</a>
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/edit_planning.php', ENT_QUOTES, 'UTF-8'); ?>">Edition manuelle</a>
+                    <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/diagnostic.php', ENT_QUOTES, 'UTF-8'); ?>">Diagnostic</a>
                 </div>
+                <?php
+                if (session_status() !== PHP_SESSION_ACTIVE) {
+                    @session_start();
+                }
+                $loggedIn = $_SESSION['admin_logged_in'] ?? false;
+                ?>
+                <?php if ($loggedIn === true): ?>
+                    <div class="ms-auto">
+                        <a class="btn btn-sm btn-outline-secondary" href="<?= htmlspecialchars($baseUrl . 'admin/logout.php', ENT_QUOTES, 'UTF-8'); ?>">Admin: deconnexion</a>
+                    </div>
+                <?php endif; ?>
             </div>
         </nav>
         <main class="container pb-5">

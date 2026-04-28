@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/layout.php';
+require_once __DIR__ . '/auth.php';
+
+sga_admin_require_login();
 
 $base = __DIR__ . '/../data/';
 $messages = [];
@@ -13,9 +16,14 @@ $planning = charger_planning($base . 'planning.json')['data'] ?? [];
 $creneaux = sga_default_creneaux();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $csrf = (string) ($_POST['csrf_token'] ?? '');
+    if (!sga_csrf_validate($csrf)) {
+        $messages[] = ['type' => 'danger', 'text' => 'Session invalide (CSRF). Recharge la page.'];
+        goto render;
+    }
     $index = sga_safe_int($_POST['index'] ?? -1);
     $creneau = sga_safe_string($_POST['creneau'] ?? '');
-    $salle = sga_safe_string($_POST['id_salle'] ?? '');
+    $salle = sga_safe_id((string) ($_POST['id_salle'] ?? ''));
     if (!isset($planning[$index])) {
         $messages[] = ['type' => 'danger', 'text' => "Affectation #{$index} introuvable."];
     } else {
@@ -46,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+render:
 sga_render_header('Edition planning - SGA', '..');
 ?>
 
@@ -59,9 +68,20 @@ sga_render_header('Edition planning - SGA', '..');
 
 <div class="card card-soft p-3 mb-4">
     <form method="post" class="row g-3">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(sga_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
         <div class="col-md-2">
             <label class="form-label" for="index">Index</label>
-            <input class="form-control" type="number" id="index" name="index" min="0" required>
+            <select class="form-select" id="index" name="index" required>
+                <?php foreach ($planning as $i => $row): ?>
+                    <?php
+                    $label = (string) ($row['id_cours'] ?? '');
+                    $label .= ' | ' . (string) ($row['id_groupe'] ?? '');
+                    $label .= ' | ' . (string) ($row['creneau'] ?? '');
+                    $label .= ' | ' . (string) ($row['id_salle'] ?? '');
+                    ?>
+                    <option value="<?= (int) $i; ?>"><?= htmlspecialchars("#{$i} - {$label}", ENT_QUOTES, 'UTF-8'); ?></option>
+                <?php endforeach; ?>
+            </select>
         </div>
         <div class="col-md-5">
             <label class="form-label" for="creneau">Nouveau creneau</label>

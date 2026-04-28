@@ -49,8 +49,9 @@ sga_render_header('SGA - Planning');
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Planning hebdomadaire</h1>
     <div class="d-flex gap-2">
-        <a href="index.php?action=generer" class="btn btn-primary">Generer automatiquement</a>
-        <a href="index.php?action=rapport" class="btn btn-outline-primary">Generer rapport</a>
+        <?php $self = basename((string) ($_SERVER['PHP_SELF'] ?? 'index.php')); ?>
+        <a href="<?= htmlspecialchars($self, ENT_QUOTES, 'UTF-8'); ?>?action=generer" class="btn btn-primary">Generer automatiquement</a>
+        <a href="<?= htmlspecialchars($self, ENT_QUOTES, 'UTF-8'); ?>?action=rapport" class="btn btn-outline-primary">Generer rapport</a>
     </div>
 </div>
 

@@ -9,6 +9,15 @@ function sga_safe_string(string $value): string
     return preg_replace('/\s+/', ' ', $value) ?? '';
 }
 
+function sga_safe_id(string $value): string
+{
+    $value = sga_safe_string($value);
+    $value = preg_replace('/\s+/', '', $value) ?? '';
+    $value = strtoupper($value);
+    // Autoriser lettres, chiffres, tiret, underscore, point
+    return preg_replace('/[^A-Z0-9._-]/', '', $value) ?? '';
+}
+
 function sga_safe_int($value): int
 {
     return filter_var($value, FILTER_VALIDATE_INT) === false ? 0 : (int) $value;
@@ -40,12 +49,39 @@ function sga_save_json_file(string $path, array $data): array
         return ['ok' => false, 'message' => "Erreur de conversion JSON pour {$path}."];
     }
 
-    $result = file_put_contents($path, $json);
-    if ($result === false) {
+    $dir = dirname($path);
+    $tmp = $dir . '/.' . basename($path) . '.tmp';
+
+    $written = file_put_contents($tmp, $json, LOCK_EX);
+    if ($written === false) {
+        return ['ok' => false, 'message' => "Impossible d'ecrire dans {$path} (tmp)."];
+    }
+    if (!@rename($tmp, $path)) {
+        @unlink($tmp);
         return ['ok' => false, 'message' => "Impossible d'ecrire dans {$path}."];
     }
 
     return ['ok' => true, 'message' => "Enregistrement termine: {$path}."];
+}
+
+function sga_csrf_token(): string
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+    if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return (string) $_SESSION['csrf_token'];
+}
+
+function sga_csrf_validate(string $token): bool
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+    $expected = $_SESSION['csrf_token'] ?? '';
+    return is_string($expected) && hash_equals($expected, $token);
 }
 
 function charger_salles(string $chemin_fichier): array
@@ -55,13 +91,24 @@ function charger_salles(string $chemin_fichier): array
         return $result;
     }
 
+    return charger_salles_from_array($result['data']);
+}
+
+function charger_salles_from_array(array $rows): array
+{
     $clean = [];
-    foreach ($result['data'] as $row) {
+    $seen = [];
+    foreach ($rows as $row) {
         if (!isset($row['id'], $row['designation'], $row['capacite'])) {
             continue;
         }
+        $id = sga_safe_id((string) $row['id']);
+        if ($id === '' || isset($seen[$id])) {
+            continue;
+        }
+        $seen[$id] = true;
         $clean[] = [
-            'id' => sga_safe_string((string) $row['id']),
+            'id' => $id,
             'designation' => sga_safe_string((string) $row['designation']),
             'capacite' => max(0, sga_safe_int($row['capacite'])),
         ];
@@ -77,13 +124,24 @@ function charger_promotions(string $chemin_fichier): array
         return $result;
     }
 
+    return charger_promotions_from_array($result['data']);
+}
+
+function charger_promotions_from_array(array $rows): array
+{
     $clean = [];
-    foreach ($result['data'] as $row) {
+    $seen = [];
+    foreach ($rows as $row) {
         if (!isset($row['id'], $row['libelle'], $row['effectif'])) {
             continue;
         }
+        $id = sga_safe_id((string) $row['id']);
+        if ($id === '' || isset($seen[$id])) {
+            continue;
+        }
+        $seen[$id] = true;
         $clean[] = [
-            'id' => sga_safe_string((string) $row['id']),
+            'id' => $id,
             'libelle' => sga_safe_string((string) $row['libelle']),
             'effectif' => max(0, sga_safe_int($row['effectif'])),
         ];
@@ -99,21 +157,36 @@ function charger_cours(string $chemin_fichier): array
         return $result;
     }
 
+    return charger_cours_from_array($result['data']);
+}
+
+function charger_cours_from_array(array $rows): array
+{
     $clean = [];
-    foreach ($result['data'] as $row) {
+    $seen = [];
+    foreach ($rows as $row) {
         if (!isset($row['id'], $row['intitule'], $row['volume_horaire'], $row['type'], $row['cible_id'])) {
             continue;
         }
+        $id = sga_safe_id((string) $row['id']);
+        if ($id === '' || isset($seen[$id])) {
+            continue;
+        }
+        $seen[$id] = true;
         $type = sga_safe_string((string) $row['type']);
         if (!in_array($type, ['tronc_commun', 'option'], true)) {
             continue;
         }
+        $cible = sga_safe_id((string) $row['cible_id']);
+        if ($cible === '') {
+            continue;
+        }
         $clean[] = [
-            'id' => sga_safe_string((string) $row['id']),
+            'id' => $id,
             'intitule' => sga_safe_string((string) $row['intitule']),
             'volume_horaire' => max(0, sga_safe_int($row['volume_horaire'])),
             'type' => $type,
-            'cible_id' => sga_safe_string((string) $row['cible_id']),
+            'cible_id' => $cible,
         ];
     }
 
@@ -127,15 +200,26 @@ function charger_options(string $chemin_fichier): array
         return $result;
     }
 
+    return charger_options_from_array($result['data']);
+}
+
+function charger_options_from_array(array $rows): array
+{
     $clean = [];
-    foreach ($result['data'] as $row) {
+    $seen = [];
+    foreach ($rows as $row) {
         if (!isset($row['id'], $row['libelle'], $row['promotion'], $row['effectif'])) {
             continue;
         }
+        $id = sga_safe_id((string) $row['id']);
+        if ($id === '' || isset($seen[$id])) {
+            continue;
+        }
+        $seen[$id] = true;
         $clean[] = [
-            'id' => sga_safe_string((string) $row['id']),
+            'id' => $id,
             'libelle' => sga_safe_string((string) $row['libelle']),
-            'promotion' => sga_safe_string((string) $row['promotion']),
+            'promotion' => sga_safe_id((string) $row['promotion']),
             'effectif' => max(0, sga_safe_int($row['effectif'])),
         ];
     }
@@ -207,6 +291,48 @@ function sga_index_by_id(array $rows): array
     return $index;
 }
 
+function sga_validate_coherence(array $salles, array $promotions, array $cours, array $options): array
+{
+    $errors = [];
+    $promotionsById = sga_index_by_id($promotions);
+    $optionsById = sga_index_by_id($options);
+
+    foreach ($options as $opt) {
+        $promo = (string) ($opt['promotion'] ?? '');
+        if ($promo === '' || !isset($promotionsById[$promo])) {
+            $errors[] = "Option " . (($opt['id'] ?? '') ?: '(sans id)') . " reference une promotion inconnue: {$promo}.";
+        }
+    }
+
+    foreach ($cours as $c) {
+        $type = (string) ($c['type'] ?? '');
+        $cible = (string) ($c['cible_id'] ?? '');
+        $id = (string) ($c['id'] ?? '');
+        $vh = (int) ($c['volume_horaire'] ?? 0);
+
+        if ($vh <= 0) {
+            $errors[] = "Cours {$id}: volume_horaire invalide.";
+        }
+        if ($type === 'tronc_commun') {
+            if (!isset($promotionsById[$cible])) {
+                $errors[] = "Cours {$id}: cible_id (promotion) inconnue: {$cible}.";
+            }
+        } elseif ($type === 'option') {
+            if (!isset($optionsById[$cible])) {
+                $errors[] = "Cours {$id}: cible_id (option) inconnue: {$cible}.";
+            }
+        } else {
+            $errors[] = "Cours {$id}: type invalide: {$type}.";
+        }
+    }
+
+    if (empty($salles)) {
+        $errors[] = 'Aucune salle chargee.';
+    }
+
+    return ['ok' => empty($errors), 'errors' => $errors];
+}
+
 function sga_effectif_groupe(string $groupeId, array $promotionsById, array $optionsById): int
 {
     if (isset($promotionsById[$groupeId])) {
@@ -241,8 +367,60 @@ function generer_planning(array $salles, array $promotions, array $cours, array 
         return (int) $a['capacite'] <=> (int) $b['capacite'];
     });
 
+    $slotHours = 4;
+    $expanded = [];
     foreach ($cours as $coursItem) {
-        $groupeId = $coursItem['cible_id'];
+        $id = (string) ($coursItem['id'] ?? '');
+        $vh = (int) ($coursItem['volume_horaire'] ?? 0);
+        if ($vh <= 0) {
+            $rejets[] = "Cours {$id}: volume_horaire invalide.";
+            continue;
+        }
+        if ($vh % $slotHours !== 0) {
+            $rejets[] = "Cours {$id}: volume_horaire ({$vh}h) doit etre un multiple de {$slotHours}h.";
+            continue;
+        }
+        $sessions = (int) ($vh / $slotHours);
+        for ($i = 1; $i <= $sessions; $i++) {
+            $copy = $coursItem;
+            $copy['session_index'] = $i;
+            $copy['session_total'] = $sessions;
+            $expanded[] = $copy;
+        }
+    }
+
+    // Trier les cours "les plus contraints" d'abord: gros effectif, peu de salles possibles.
+    usort($expanded, static function (array $a, array $b) use ($promotionsById, $optionsById, $salles) {
+        $gidA = (string) ($a['cible_id'] ?? '');
+        $gidB = (string) ($b['cible_id'] ?? '');
+        $effA = sga_effectif_groupe($gidA, $promotionsById, $optionsById);
+        $effB = sga_effectif_groupe($gidB, $promotionsById, $optionsById);
+
+        $possibleA = 0;
+        $possibleB = 0;
+        foreach ($salles as $s) {
+            $cap = (int) ($s['capacite'] ?? 0);
+            if ($cap >= $effA) {
+                $possibleA++;
+            }
+            if ($cap >= $effB) {
+                $possibleB++;
+            }
+        }
+
+        // Moins de salles possibles = plus contraint
+        if ($possibleA !== $possibleB) {
+            return $possibleA <=> $possibleB;
+        }
+        // Plus grand effectif = plus contraint
+        if ($effA !== $effB) {
+            return $effB <=> $effA;
+        }
+        return strcmp((string) ($a['id'] ?? ''), (string) ($b['id'] ?? ''));
+    });
+
+    foreach ($expanded as $coursItem) {
+        $groupeId = (string) ($coursItem['cible_id'] ?? '');
         $effectif = sga_effectif_groupe($groupeId, $promotionsById, $optionsById);
         if ($effectif <= 0) {
             $rejets[] = "Effectif introuvable pour le groupe {$groupeId}.";
@@ -267,8 +445,10 @@ function generer_planning(array $salles, array $promotions, array $cours, array 
                 $planning[] = [
                     'creneau' => $creneau,
                     'id_salle' => $idSalle,
-                    'id_cours' => $coursItem['id'],
-                    'intitule_cours' => $coursItem['intitule'],
+                    'id_cours' => (string) ($coursItem['id'] ?? ''),
+                    'intitule_cours' => (string) ($coursItem['intitule'] ?? ''),
+                    'session_index' => (int) ($coursItem['session_index'] ?? 1),
+                    'session_total' => (int) ($coursItem['session_total'] ?? 1),
                     'id_groupe' => $groupeId,
                     'nom_groupe' => sga_libelle_groupe($groupeId, $promotionsById, $optionsById),
                     'effectif' => $effectif,
@@ -283,7 +463,13 @@ function generer_planning(array $salles, array $promotions, array $cours, array 
         }
 
         if (!$slotFound) {
-            $rejets[] = "Impossible de placer le cours {$coursItem['id']} pour {$groupeId}.";
+            $suffix = '';
+            $si = (int) ($coursItem['session_index'] ?? 1);
+            $st = (int) ($coursItem['session_total'] ?? 1);
+            if ($st > 1) {
+                $suffix = " (seance {$si}/{$st})";
+            }
+            $rejets[] = "Impossible de placer le cours " . ((string) ($coursItem['id'] ?? '')) . "{$suffix} pour {$groupeId}.";
         }
     }
 
@@ -353,8 +539,14 @@ function generer_rapport_occupation(array $planning, array $salles, array $crene
 
 function sga_save_rapport(string $path, string $content): array
 {
-    $ok = file_put_contents($path, $content);
+    $dir = dirname($path);
+    $tmp = $dir . '/.' . basename($path) . '.tmp';
+    $ok = file_put_contents($tmp, $content, LOCK_EX);
     if ($ok === false) {
+        return ['ok' => false, 'message' => "Impossible d'ecrire le rapport dans {$path}."];
+    }
+    if (!@rename($tmp, $path)) {
+        @unlink($tmp);
         return ['ok' => false, 'message' => "Impossible d'ecrire le rapport dans {$path}."];
     }
     return ['ok' => true, 'message' => 'Rapport d occupation genere.'];
