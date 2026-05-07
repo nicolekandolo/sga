@@ -41,7 +41,9 @@ $conflicts = detecter_conflits($planning);
 sga_render_header('Diagnostic - SGA', '..');
 ?>
 
-<h1 class="h3 mb-4">Diagnostic donnees & planning</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Diagnostic donnees & planning</h1>
+</div>
 
 <div class="row g-4">
     <div class="col-lg-6">

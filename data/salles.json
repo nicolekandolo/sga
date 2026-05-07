@@ -1,7 +1,32 @@
 [
-  { "id": "AUD-L1", "designation": "Auditoire principal L1", "capacite": 220 },
-  { "id": "AUD-L2", "designation": "Auditoire principal L2", "capacite": 180 },
-  { "id": "AUD-L3", "designation": "Auditoire principal L3", "capacite": 150 },
-  { "id": "AUD-L4", "designation": "Auditoire principal L4", "capacite": 120 },
-  { "id": "SALLE-MACH", "designation": "Salle de machines", "capacite": 60 }
+  {
+    "id": "AUD-L1",
+    "designation": "Auditoire principal L1",
+    "capacite": 800
+  },
+  {
+    "id": "AUD-L2",
+    "designation": "Auditoire principal L2",
+    "capacite": 400
+  },
+  {
+    "id": "AUD-L3",
+    "designation": "Auditoire principal L3",
+    "capacite": 250
+  },
+  {
+    "id": "AUD-L4",
+    "designation": "Auditoire principal L4",
+    "capacite": 220
+  },
+  {
+    "id": "SALLE-MACH",
+    "designation": "Salle de machines",
+    "capacite": 60
+  },
+  {
+    "id": "SALLE-M1",
+    "designation": "Auditoire principal M1",
+    "capacite": 100
+  }
 ]

@@ -23,6 +23,7 @@ function sga_render_header(string $title, string $baseUrl = ''): void
                 <div class="navbar-nav">
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'index.php', ENT_QUOTES, 'UTF-8'); ?>">Planning</a>
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/config.php', ENT_QUOTES, 'UTF-8'); ?>">Configuration</a>
+                    <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/supprimercours.php', ENT_QUOTES, 'UTF-8'); ?>">Gestion Cours</a>
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/edit_planning.php', ENT_QUOTES, 'UTF-8'); ?>">Edition manuelle</a>
                     <a class="nav-link" href="<?= htmlspecialchars($baseUrl . 'admin/diagnostic.php', ENT_QUOTES, 'UTF-8'); ?>">Diagnostic</a>
                 </div>

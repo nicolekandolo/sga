@@ -185,7 +185,9 @@ render:
 sga_render_header('Administration - SGA', '..');
 ?>
 
-<h1 class="h3 mb-4">Administration des donnees</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Administration des donnees</h1>
+</div>
 
 <?php foreach ($messages as $m): ?>
     <div class="alert alert-<?= htmlspecialchars($m['type'], ENT_QUOTES, 'UTF-8'); ?>">
@@ -333,22 +335,12 @@ sga_render_header('Administration - SGA', '..');
     </div>
 
     <div class="col-lg-6">
-        <div class="card card-soft p-3 mb-3">
-            <h2 class="h6">Apercu salles</h2>
-            <pre class="mb-0 small"><?= htmlspecialchars(json_encode($salles, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?></pre>
-        </div>
-        <div class="card card-soft p-3 mb-3">
-            <h2 class="h6">Apercu promotions</h2>
-            <pre class="mb-0 small"><?= htmlspecialchars(json_encode($promotions, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?></pre>
-        </div>
-        <div class="card card-soft p-3 mb-3">
-            <h2 class="h6">Apercu cours</h2>
-            <pre class="mb-0 small"><?= htmlspecialchars(json_encode($cours, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?></pre>
-        </div>
-        <div class="card card-soft p-3">
-            <h2 class="h6">Apercu options</h2>
-            <pre class="mb-0 small"><?= htmlspecialchars(json_encode($options, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?></pre>
-        </div>
+        <h3>Informations utiles</h3>
+        <ul>
+            <li>Les modifications sont immediates et definitives.</li>
+            <li>Le planning actuel n'est pas modifie automatiquement (sauf incoherence majeure), il faut le regenerer pour appliquer les changements.</li>
+            <li>En cas de probleme majeur, corriger les fichiers JSON manuellement dans le dossier data/ puis regenerer le planning.</li>
+        </ul>
     </div>
 </div>
 

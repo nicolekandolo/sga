@@ -1,16 +1,212 @@
 [
-    {
-        "id": "C-L1-ALGO",
-        "intitule": "language c",
-        "volume_horaire": 6,
-        "type": "tronc_commun",
-        "cible_id": "L1"
-    },
-    {
-        "id": "py1-l1",
-        "intitule": "langage python",
-        "volume_horaire": 4,
-        "type": "tronc_commun",
-        "cible_id": "l1"
-    }
+  {
+    "id": "C-L1-ALGO",
+    "intitule": "Langage C",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "PY1-L1",
+    "intitule": "Langage Python",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-TMO",
+    "intitule": "Technique de maintenance des ordinateurs",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-RX",
+    "intitule": "Reseaux informatiques",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-M-AN",
+    "intitule": "Methode et Analyse Numerique",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-IRS",
+    "intitule": "Initiation a la recherche scientifique",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-PS",
+    "intitule": "Programmation des systemes embarques",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-DROIT",
+    "intitule": "Droit informatique",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-GES",
+    "intitule": "Gestion de projet",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-ANG",
+    "intitule": "Anglais technique",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-PHP",
+    "intitule": "Programmation web 2 (PHP)",
+    "volume_horaire": 8,
+    "type": "tronc_commun",
+    "cible_id": "L2"
+  },
+  {
+    "id": "C-ECO",
+    "intitule": "Introduction a l'economie numerique",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-DC",
+    "intitule": "Droit civil et legislation social",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-ACH",
+    "intitule": "Architecture des ordinateurs et reseau",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-ELEC",
+    "intitule": "Electricite",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-ELCTRO",
+    "intitule": "Electronique",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-COM",
+    "intitule": "Comptabilite generale",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-HTML-CSS",
+    "intitule": "Programmation web 1 (HTML & CSS)",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-PRO",
+    "intitule": "Projet1",
+    "volume_horaire": 8,
+    "type": "tronc_commun",
+    "cible_id": "L1"
+  },
+  {
+    "id": "C-L3-BD",
+    "intitule": "Bases de donnees avancees",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L3"
+  },
+  {
+    "id": "C-L3-CLOUD",
+    "intitule": "Cloud computing",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L3"
+  },
+  {
+    "id": "C-L3-DEVOPS",
+    "intitule": "DevOps et CI/CD",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L3"
+  },
+  {
+    "id": "OPT-L3-SEC",
+    "intitule": "Securite informatique",
+    "volume_horaire": 4,
+    "type": "option",
+    "cible_id": "OPT-L3-SEC"
+  },
+  {
+    "id": "OPT-L3-GL",
+    "intitule": "Genie logiciel",
+    "volume_horaire": 4,
+    "type": "option",
+    "cible_id": "OPT-L3-GL"
+  },
+  {
+    "id": "OPT-L3-DATA",
+    "intitule": "Data science",
+    "volume_horaire": 4,
+    "type": "option",
+    "cible_id": "OPT-L3-DATA"
+  },
+  {
+    "id": "C-L4-ARCH",
+    "intitule": "Architecture logicielle",
+    "volume_horaire": 4,
+    "type": "tronc_commun",
+    "cible_id": "L4"
+  },
+  {
+    "id": "C-L4-STAGE",
+    "intitule": "Stage professionnel",
+    "volume_horaire": 8,
+    "type": "tronc_commun",
+    "cible_id": "L4"
+  },
+  {
+    "id": "OPT-L4-EMB",
+    "intitule": "Systemes embarques",
+    "volume_horaire": 4,
+    "type": "option",
+    "cible_id": "OPT-L4-EMB"
+  },
+  {
+    "id": "OPT-L4-ROBO",
+    "intitule": "Robotique",
+    "volume_horaire": 4,
+    "type": "option",
+    "cible_id": "OPT-L4-ROBO"
+  },
+  {
+    "id": "OPT-L4-IA",
+    "intitule": "Intelligence artificielle",
+    "volume_horaire": 4,
+    "type": "option",
+    "cible_id": "OPT-L4-IA"
+  }
 ]

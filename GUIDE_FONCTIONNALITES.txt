@@ -19,7 +19,7 @@ Les donnees sont enregistrees dans des fichiers JSON/TXT.
 
 ## 2) Structure des pages principales
 
-- `index2.php` : page principale du planning.
+- `index.php` : page principale du planning.
 - `admin/config.php` : administration des fichiers de configuration.
 - `admin/edit_planning.php` : edition manuelle des affectations.
 - `includes/functions.php` : logique metier (fonctions de lecture, verification, generation, etc.).

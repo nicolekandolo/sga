@@ -58,7 +58,9 @@ render:
 sga_render_header('Edition planning - SGA', '..');
 ?>
 
-<h1 class="h3 mb-4">Edition manuelle du planning</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Edition manuelle du planning</h1>
+</div>
 
 <?php foreach ($messages as $m): ?>
     <div class="alert alert-<?= htmlspecialchars($m['type'], ENT_QUOTES, 'UTF-8'); ?>">
